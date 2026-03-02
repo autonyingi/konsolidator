@@ -64,51 +64,67 @@ public class MigrateBatchCommand : AsyncCommand<MigrateBatchCommand.Settings> {
     var processedBase = _configuration.GetValue<string>("Batch:ProcessedFolderPath") ?? "processed";
     var delayMs = _configuration.GetValue<int>("Batch:ApiCallDelayMs");
 
-    var summary = new List<(string File, string Status, int Count)>();
+    var summary = new List<(string File, string Status, int Count, int Errors)>();
 
     foreach (var file in files) {
-      AnsiConsole.Write(new Rule($"[yellow]Processing: {Path.GetFileName(file)}[/]"));
+      var fileName = Path.GetFileName(file);
+      AnsiConsole.Write(new Rule($"[yellow]Processing: {fileName}[/]"));
       
       try {
         var rawRecords = _parser.Parse(file).ToList();
         var transformedRecords = new List<Models.TransformedRecord>();
         var errors = new List<string>();
 
-        foreach (var raw in rawRecords) {
-          try {
-            var transformed = _transformer.Transform(raw);
-            if (_validator.Validate(transformed, out var valErrors)) {
-              transformedRecords.Add(transformed);
-            } else {
-              errors.Add($"Line {raw.LineNumber}: {string.Join(", ", valErrors)}");
-            }
-          } catch (Exception ex) {
-            errors.Add($"Line {raw.LineNumber}: {ex.Message}");
-          }
+        // Step 1: Transform
+        AnsiConsole.Progress()
+            .Start(ctx => {
+              var task = ctx.AddTask($"[green]Transforming {fileName}[/]");
+              task.MaxValue = rawRecords.Count;
+
+              foreach (var raw in rawRecords) {
+                try {
+                  var transformed = _transformer.Transform(raw);
+                  if (_validator.Validate(transformed, out var valErrors)) {
+                    transformedRecords.Add(transformed);
+                  } else {
+                    errors.Add($"Line {raw.LineNumber}: {string.Join(", ", valErrors)}");
+                  }
+                } catch (Exception ex) {
+                  errors.Add($"Line {raw.LineNumber}: {ex.Message}");
+                }
+                task.Increment(1);
+              }
+            });
+
+        if (errors.Any()) {
+          AnsiConsole.MarkupLine($"  [red]![/] {errors.Count} records failed validation/transformation.");
         }
 
+        // Step 2: Upload
         if (!settings.DryRun && transformedRecords.Any()) {
           _dataService.InitializeDatabase();
           var jobId = _dataService.CreateJob(file);
           
-          var success = await _apiService.UploadAsync(transformedRecords, delayMs, CancellationToken.None);
+          AnsiConsole.MarkupLine($"  [blue]i[/] Uploading {transformedRecords.Count} records...");
+          var success = await _apiService.UploadAsync(transformedRecords, delayMs, cancellationToken);
           
           if (success) {
             _dataService.UpdateJobStatus(jobId, errors.Any() ? "CompletedWithErrors" : "Completed", transformedRecords.Count);
             _batchFileService.MoveToProcessed(file, processedBase);
-            summary.Add((Path.GetFileName(file), "Success", transformedRecords.Count));
+            summary.Add((fileName, "Success", transformedRecords.Count, errors.Count));
           } else {
             _dataService.UpdateJobStatus(jobId, "Failed", transformedRecords.Count);
-            summary.Add((Path.GetFileName(file), "Failed (API)", transformedRecords.Count));
+            summary.Add((fileName, "Failed (API)", transformedRecords.Count, errors.Count));
           }
         } else if (settings.DryRun) {
-          AnsiConsole.MarkupLine("[grey]Dry run: Record processing complete. No files moved.[/]");
-          summary.Add((Path.GetFileName(file), "Dry Run", transformedRecords.Count));
+          summary.Add((fileName, "Dry Run", transformedRecords.Count, errors.Count));
+        } else {
+          summary.Add((fileName, "No Data", 0, errors.Count));
         }
       } catch (Exception ex) {
         AnsiConsole.MarkupLine($"[red]Error processing {file}: {ex.Message}[/]");
         Log.Error(ex, "Batch error for file {File}", file);
-        summary.Add((Path.GetFileName(file), "Error", 0));
+        summary.Add((fileName, "Error", 0, 0));
       }
     }
 
@@ -116,13 +132,20 @@ public class MigrateBatchCommand : AsyncCommand<MigrateBatchCommand.Settings> {
     var table = new Table().Border(TableBorder.Rounded);
     table.AddColumn("File");
     table.AddColumn("Status");
-    table.AddColumn("Records");
+    table.AddColumn("Records", c => c.RightAligned());
+    table.AddColumn("Issues", c => c.RightAligned());
 
     foreach (var item in summary) {
       var statusColor = item.Status == "Success" ? "green" : (item.Status == "Dry Run" ? "yellow" : "red");
-      table.AddRow(item.File, $"[{statusColor}]{item.Status}[/]", item.Count.ToString());
+      var issueColor = item.Errors > 0 ? "red" : "grey";
+      table.AddRow(
+          item.File, 
+          $"[{statusColor}]{item.Status}[/]", 
+          item.Count.ToString(),
+          $"[{issueColor}]{item.Errors}[/]");
     }
 
+    AnsiConsole.WriteLine();
     AnsiConsole.Write(new Rule("[blue]Batch Summary[/]"));
     AnsiConsole.Write(table);
 

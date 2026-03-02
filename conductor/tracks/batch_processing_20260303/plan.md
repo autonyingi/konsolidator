@@ -18,7 +18,7 @@
     - [ ] Integrate `BatchFileService` for post-processing cleanup
 
 ## Phase 3: CLI & Reporting
-- [ ] Task: Build Multi-file Progress UI
+- [~] Task: Build Multi-file Progress UI
     - [ ] Add summary table for batch results
     - [ ] Improve logging for batch operations
 - [ ] Task: Conductor - User Manual Verification 'Batch Processing' (Protocol in workflow.md)
