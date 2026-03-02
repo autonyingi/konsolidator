@@ -9,9 +9,9 @@
     - [ ] Set up global CSS and theme variables (pleasant colors)
 
 ## Phase 2: Layout & Navigation
-- [ ] Task: Implement Shell with Zest Responsive Layout
+- [x] Task: Implement Shell with Zest Responsive Layout (c99ed3b)
     - [ ] Define main header and content areas
-- [ ] Task: Implement Sidekick Menu
+- [x] Task: Implement Sidekick Menu (c99ed3b)
     - [ ] Add navigation items (Dashboard, History, Settings)
     - [ ] Add smooth transition animations
 
