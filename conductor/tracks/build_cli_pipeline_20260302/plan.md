@@ -1,9 +1,9 @@
 # Implementation Plan: Build core CLI data migration pipeline
 
 ## Phase 1: Project Scaffolding
-- [ ] Task: Initialize .NET 8.0 Console Application
-    - [ ] Create project structure
-    - [ ] Install dependencies (Spectre.Console, Microsoft.Data.Sqlite, etc.)
+- [~] Task: Initialize .NET 8.0 Console Application
+    - [~] Create project structure
+    - [~] Install dependencies (Spectre.Console, Microsoft.Data.Sqlite, etc.)
 - [ ] Task: Set up Logging and Configuration
     - [ ] Implement Serilog/Audit Logging
     - [ ] Define `appsettings.json` for API endpoints and transformation rules

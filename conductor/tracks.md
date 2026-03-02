@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: build_cli_pipeline_20260302**
+- [~] **Track: build_cli_pipeline_20260302**
   *Link: [./conductor/tracks/build_cli_pipeline_20260302/](./conductor/tracks/build_cli_pipeline_20260302/)*
