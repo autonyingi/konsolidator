@@ -12,7 +12,7 @@
 - [x] Task: Implement Data Ingestion Engine (36f03e7)
     - [ ] Create parser for source CSV files
     - [ ] Implement line concatenation logic for split records
-- [ ] Task: Implement Transformation Engine
+- [~] Task: Implement Transformation Engine
     - [ ] Create rule-based string splitter (Segment 1, Segment 2, Segment 3)
     - [ ] Write unit tests for transformation logic
 - [ ] Task: Implement Local Storage (SQLite)

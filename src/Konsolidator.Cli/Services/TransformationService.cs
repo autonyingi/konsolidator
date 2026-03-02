@@ -1,0 +1,23 @@
+using Konsolidator.Cli.Models;
+
+namespace Konsolidator.Cli.Services;
+
+public class TransformationService : ITransformationService {
+  public TransformedRecord Transform(RawRecord rawRecord) {
+    if (string.IsNullOrWhiteSpace(rawRecord.RawContent)) {
+      throw new ArgumentException("Raw content cannot be empty", nameof(rawRecord));
+    }
+
+    var segments = rawRecord.RawContent.Split('-');
+
+    if (segments.Length != 3) {
+      throw new FormatException($"Invalid record format at line {rawRecord.LineNumber}. Expected 3 segments separated by '-', but found {segments.Length}. Content: {rawRecord.RawContent}");
+    }
+
+    return new TransformedRecord {
+      HouseManifestNumber = segments[0].Trim(),
+      UnusedValue = segments[1].Trim(),
+      HouseBillOfLadingNumber = segments[2].Trim()
+    };
+  }
+}
