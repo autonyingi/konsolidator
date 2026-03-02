@@ -2,27 +2,22 @@ using Konsolidator.Cli.Models;
 
 namespace Konsolidator.Cli.Services;
 
-public interface IValidationService {
-  bool Validate(TransformedRecord record, out string[] errors);
-}
-
 public class ValidationService : IValidationService {
   public bool Validate(TransformedRecord record, out string[] errors) {
     var errorList = new List<string>();
 
     if (string.IsNullOrWhiteSpace(record.HouseManifestNumber)) {
-      errorList.Add("HouseManifestNumber is required.");
+      errorList.Add($"{nameof(record.HouseManifestNumber)} is required.");
     }
     if (string.IsNullOrWhiteSpace(record.UnusedValue)) {
-      errorList.Add("UnusedValue is required.");
+      errorList.Add($"{nameof(record.UnusedValue)} is required.");
     }
     if (string.IsNullOrWhiteSpace(record.HouseBillOfLadingNumber)) {
-      errorList.Add("HouseBillOfLadingNumber is required.");
+      errorList.Add($"{nameof(record.HouseBillOfLadingNumber)} is required.");
     }
 
-    // Example format validation
     if (!string.IsNullOrWhiteSpace(record.HouseManifestNumber) && record.HouseManifestNumber.Length < 5) {
-      errorList.Add("HouseManifestNumber must be at least 5 characters long.");
+      errorList.Add($"{nameof(record.HouseManifestNumber)} must be at least 5 characters long.");
     }
 
     errors = errorList.ToArray();

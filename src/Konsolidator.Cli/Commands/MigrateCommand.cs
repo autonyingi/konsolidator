@@ -107,7 +107,7 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
 
   private void SaveToCsv(IEnumerable<Models.TransformedRecord> records, string path) {
     using var writer = new StreamWriter(path);
-    writer.WriteLine("\"HouseManifestNumber\",\"UnusedValue\",\"HouseBillOfLadingNumber\"");
+    writer.WriteLine($"\"{nameof(Models.TransformedRecord.HouseManifestNumber)}\",\"{nameof(Models.TransformedRecord.UnusedValue)}\",\"{nameof(Models.TransformedRecord.HouseBillOfLadingNumber)}\"");
     foreach (var record in records) {
       writer.WriteLine($"\"{record.HouseManifestNumber}\",\"{record.UnusedValue}\",\"{record.HouseBillOfLadingNumber}\"");
     }

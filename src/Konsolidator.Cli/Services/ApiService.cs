@@ -27,8 +27,8 @@ public class ApiService : IApiService {
 
       // Construct the URL with query parameters: /upsert?houseManifestNumber=blah&houseBillOfLadingNumber=blahblah
       var query = HttpUtility.ParseQueryString(string.Empty);
-      query["houseManifestNumber"] = record.HouseManifestNumber;
-      query["houseBillOfLadingNumber"] = record.HouseBillOfLadingNumber;
+      query[Constants.ApiParameters.HouseManifestNumber] = record.HouseManifestNumber;
+      query[Constants.ApiParameters.HouseBillOfLadingNumber] = record.HouseBillOfLadingNumber;
       
       var url = $"{_baseUrl}?{query}";
       

@@ -20,7 +20,7 @@ public class CsvParser : ICsvParser {
         continue;
       }
 
-      if (currentLine.EndsWith("-")) {
+      if (currentLine.EndsWith(Constants.RecordDelimiter)) {
         bufferedLine += currentLine;
         continue;
       }
