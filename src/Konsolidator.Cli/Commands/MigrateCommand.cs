@@ -11,11 +11,13 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
   private readonly ICsvParser _parser;
   private readonly ITransformationService _transformer;
   private readonly IDataService _dataService;
+  private readonly IValidationService _validator;
 
-  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService) {
+  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService, IValidationService validator) {
     _parser = parser;
     _transformer = transformer;
     _dataService = dataService;
+    _validator = validator;
   }
 
   public sealed class Settings : CommandSettings {
@@ -61,7 +63,12 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
           foreach (var raw in rawRecords) {
             try {
               var transformed = _transformer.Transform(raw);
-              transformedRecords.Add(transformed);
+              if (_validator.Validate(transformed, out var validationErrors)) {
+                transformedRecords.Add(transformed);
+              } else {
+                errors.Add($"Line {raw.LineNumber}: {string.Join(", ", validationErrors)}");
+                Log.Warning("Validation error at line {LineNumber}: {Errors}", raw.LineNumber, string.Join("; ", validationErrors));
+              }
             } catch (Exception ex) {
               errors.Add($"Line {raw.LineNumber}: {ex.Message}");
               Log.Warning(ex, "Transformation error at line {LineNumber}", raw.LineNumber);

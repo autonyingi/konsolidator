@@ -30,6 +30,7 @@ public class Program {
       var services = new ServiceCollection();
       services.AddSingleton<ICsvParser, CsvParser>();
       services.AddSingleton<ITransformationService, TransformationService>();
+      services.AddSingleton<IValidationService, ValidationService>();
       
       var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
       services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
