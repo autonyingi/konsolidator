@@ -21,4 +21,4 @@
 - [x] Task: Build Multi-file Progress UI (b457e5d)
     - [ ] Add summary table for batch results
     - [ ] Improve logging for batch operations
-- [ ] Task: Conductor - User Manual Verification 'Batch Processing' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Batch Processing' (Protocol in workflow.md)
