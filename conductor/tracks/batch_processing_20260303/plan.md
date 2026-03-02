@@ -13,7 +13,7 @@
 - [x] Task: Update ApiService with Rate Limiting (da327ba)
     - [ ] Add `Task.Delay` in the upload loop
     - [ ] Verify rate limiting with a simulated test
-- [~] Task: Create MigrateBatchCommand
+- [x] Task: Create MigrateBatchCommand (a960eb8)
     - [ ] Implement command to process multiple files
     - [ ] Integrate `BatchFileService` for post-processing cleanup
 
