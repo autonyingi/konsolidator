@@ -1,6 +1,11 @@
+using Konsolidator.Cli.Commands;
+using Konsolidator.Cli.Infrastructure;
+using Konsolidator.Cli.Services;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using Spectre.Console;
+using Spectre.Console.Cli;
 
 namespace Konsolidator.Cli;
 
@@ -21,13 +26,26 @@ public class Program {
 
     try {
       AnsiConsole.Write(new FigletText("Konsolidator").Centered().Color(Color.Green));
-      Log.Information("Konsolidator CLI starting...");
       
-      // Future CLI initialization here...
+      var services = new ServiceCollection();
+      services.AddSingleton<ICsvParser, CsvParser>();
+      services.AddSingleton<ITransformationService, TransformationService>();
+      
+      var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
+      services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
 
-      return 0;
+      var registrar = new TypeRegistrar(services);
+      var app = new CommandApp(registrar);
+      
+      app.Configure(config => {
+        config.AddCommand<MigrateCommand>("migrate")
+              .WithDescription("Migrate data from a source file to structured format and database.");
+      });
+
+      return app.Run(args);
     } catch (Exception ex) {
       Log.Fatal(ex, "An unhandled exception occurred during application startup.");
+      AnsiConsole.WriteException(ex);
       return 1;
     } finally {
       Log.CloseAndFlush();
