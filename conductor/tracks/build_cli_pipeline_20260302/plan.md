@@ -1,0 +1,33 @@
+# Implementation Plan: Build core CLI data migration pipeline
+
+## Phase 1: Project Scaffolding
+- [ ] Task: Initialize .NET 8.0 Console Application
+    - [ ] Create project structure
+    - [ ] Install dependencies (Spectre.Console, Microsoft.Data.Sqlite, etc.)
+- [ ] Task: Set up Logging and Configuration
+    - [ ] Implement Serilog/Audit Logging
+    - [ ] Define `appsettings.json` for API endpoints and transformation rules
+
+## Phase 2: Core Logic Implementation
+- [ ] Task: Implement Data Ingestion Engine
+    - [ ] Create parser for source CSV files
+    - [ ] Implement line concatenation logic for split records
+- [ ] Task: Implement Transformation Engine
+    - [ ] Create rule-based string splitter (Segment 1, Segment 2, Segment 3)
+    - [ ] Write unit tests for transformation logic
+- [ ] Task: Implement Local Storage (SQLite)
+    - [ ] Define database schema for job metadata
+    - [ ] Implement data persistence for processed records
+
+## Phase 3: CLI Interface & Validation
+- [ ] Task: Build Spectre.Console Interface
+    - [ ] Implement interactive command loop
+    - [ ] Add progress bars and colorful logging
+- [ ] Task: Implement Dry Run & Validation
+    - [ ] Create validation logic for the intermediary CSV
+    - [ ] Add `---dry-run` flag to the CLI
+
+## Phase 4: Finalization
+- [ ] Task: API Upload Placeholder
+    - [ ] Implement service to "upload" (placeholder for actual API call)
+- [ ] Task: Conductor - User Manual Verification 'Phase 1-3' (Protocol in workflow.md)
