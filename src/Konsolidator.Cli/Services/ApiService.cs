@@ -6,55 +6,47 @@ namespace Konsolidator.Cli.Services;
 
 public class ApiService : IApiService {
   private readonly string _environment;
-  private readonly string _devUrl;
-  private readonly string _prodUrl;
+  private readonly string _baseUrl;
   private readonly HttpClient _httpClient;
 
   public ApiService(string environment, string devUrl, string prodUrl) {
     _environment = environment;
-    _devUrl = devUrl;
-    _prodUrl = prodUrl;
+    // Switch the base URL based on the detected environment
+    _baseUrl = _environment.Equals("Development", StringComparison.OrdinalIgnoreCase) ? devUrl : prodUrl;
     _httpClient = new HttpClient();
   }
 
   public async Task<bool> UploadAsync(IEnumerable<TransformedRecord> records, CancellationToken cancellationToken) {
-    if (_environment.Equals("Development", StringComparison.OrdinalIgnoreCase)) {
-      return await UploadToDevAsync(records, cancellationToken);
-    } else {
-      return await UploadToProdAsync(records, cancellationToken);
-    }
-  }
-
-  private async Task<bool> UploadToDevAsync(IEnumerable<TransformedRecord> records, CancellationToken cancellationToken) {
-    Log.Information("Uploading {Count} records to Development API: {Url}", records.Count(), _devUrl);
+    Log.Information("Starting upload to {Environment} API: {Url}", _environment, _baseUrl);
     
+    int successCount = 0;
+    int failCount = 0;
+
     foreach (var record in records) {
       if (cancellationToken.IsCancellationRequested) break;
 
+      // Construct the URL with query parameters: /upsert?houseManifestNumber=blah&houseBillOfLadingNumber=blahblah
       var query = HttpUtility.ParseQueryString(string.Empty);
       query["houseManifestNumber"] = record.HouseManifestNumber;
       query["houseBillOfLadingNumber"] = record.HouseBillOfLadingNumber;
       
-      var url = $"{_devUrl}?{query}";
+      var url = $"{_baseUrl}?{query}";
       
       try {
-        // Using GET as per requirements: /upsert?houseManifestNumber=blah&houseBillOfLadingNumber=blahblah
         var response = await _httpClient.GetAsync(url, cancellationToken);
-        if (!response.IsSuccessStatusCode) {
+        if (response.IsSuccessStatusCode) {
+          successCount++;
+        } else {
+          failCount++;
           Log.Warning("Failed to upload record {Manifest}: {StatusCode}", record.HouseManifestNumber, response.StatusCode);
         }
       } catch (Exception ex) {
-        Log.Error(ex, "Error uploading record {Manifest} to Dev API", record.HouseManifestNumber);
+        failCount++;
+        Log.Error(ex, "Error uploading record {Manifest}", record.HouseManifestNumber);
       }
     }
 
-    return true;
-  }
-
-  private async Task<bool> UploadToProdAsync(IEnumerable<TransformedRecord> records, CancellationToken cancellationToken) {
-    Log.Information("Simulating Production API upload to {Url}...", _prodUrl);
-    await Task.Delay(1000, cancellationToken);
-    Log.Information("Successfully uploaded {Count} records to Production API.", records.Count());
-    return true;
+    Log.Information("Upload complete. Success: {Success}, Failed: {Fail}", successCount, failCount);
+    return failCount == 0;
   }
 }

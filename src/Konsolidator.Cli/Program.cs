@@ -32,9 +32,15 @@ public class Program {
       services.AddSingleton<ITransformationService, TransformationService>();
       services.AddSingleton<IValidationService, ValidationService>();
       
-      var apiEnv = configuration["Api:Environment"] ?? "Production";
+#if DEBUG
+      var defaultEnv = "Development";
+#else
+      var defaultEnv = "Production";
+#endif
+      var apiEnv = configuration["Api:Environment"] ?? defaultEnv;
       var devUrl = configuration["Api:DevUrl"] ?? "http://localhost:9200/upsert";
       var prodUrl = configuration["Api:ProdUrl"] ?? "";
+      
       services.AddSingleton<IApiService>(new ApiService(apiEnv, devUrl, prodUrl));
       
       var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
