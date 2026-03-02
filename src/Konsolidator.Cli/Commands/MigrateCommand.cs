@@ -12,12 +12,14 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
   private readonly ITransformationService _transformer;
   private readonly IDataService _dataService;
   private readonly IValidationService _validator;
+  private readonly IApiService _apiService;
 
-  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService, IValidationService validator) {
+  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService, IValidationService validator, IApiService apiService) {
     _parser = parser;
     _transformer = transformer;
     _dataService = dataService;
     _validator = validator;
+    _apiService = apiService;
   }
 
   public sealed class Settings : CommandSettings {
@@ -91,6 +93,9 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
     }
 
     if (!settings.DryRun) {
+      AnsiConsole.Status().Start("Uploading to API...", ctx => {
+        _apiService.UploadAsync(transformedRecords, cancellationToken).GetAwaiter().GetResult();
+      });
       _dataService.UpdateJobStatus(jobId, errors.Any() ? "CompletedWithErrors" : "Completed", transformedRecords.Count);
       AnsiConsole.MarkupLine($"[green]Success:[/] Migration job #{jobId} completed.");
     } else {
