@@ -28,6 +28,6 @@
     - [ ] Add `---dry-run` flag to the CLI
 
 ## Phase 4: Finalization
-- [~] Task: API Upload Placeholder
+- [x] Task: API Upload Placeholder (1bad459)
     - [ ] Implement service to "upload" (placeholder for actual API call)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1-3' (Protocol in workflow.md)
