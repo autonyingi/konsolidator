@@ -1,7 +1,7 @@
 # Implementation Plan: Implement batch processing
 
 ## Phase 1: Configuration & Services
-- [ ] Task: Update Configuration and Models
+- [x] Task: Update Configuration and Models (b7b7b9b)
     - [ ] Add `Batch` section to `appsettings.json`
     - [ ] Update `ApiService` to accept `delayMs`
 - [ ] Task: Implement Batch File Service
