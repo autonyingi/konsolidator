@@ -18,8 +18,8 @@ public class ApiServiceTests {
     // Note: Since we don't have a real server running, this will log a warning/error in the service
     // but we can at least verify it reaches the httpClient part without crashing.
     // For a real test, we would mock HttpClient.
-    var result = await service.UploadAsync(records, CancellationToken.None);
-
+    // Act
+    var result = await service.UploadAsync(records, 0, CancellationToken.None);
     // Assert
     result.Should().BeTrue();
   }

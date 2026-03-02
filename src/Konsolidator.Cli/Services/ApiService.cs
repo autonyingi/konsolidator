@@ -11,13 +11,12 @@ public class ApiService : IApiService {
 
   public ApiService(string environment, string devUrl, string prodUrl) {
     _environment = environment;
-    // Switch the base URL based on the detected environment
     _baseUrl = _environment.Equals("Development", StringComparison.OrdinalIgnoreCase) ? devUrl : prodUrl;
     _httpClient = new HttpClient();
   }
 
-  public async Task<bool> UploadAsync(IEnumerable<TransformedRecord> records, CancellationToken cancellationToken) {
-    Log.Information("Starting upload to {Environment} API: {Url}", _environment, _baseUrl);
+  public async Task<bool> UploadAsync(IEnumerable<TransformedRecord> records, int delayMs, CancellationToken cancellationToken) {
+    Log.Information("Starting upload to {Environment} API: {Url} (Delay: {Delay}ms)", _environment, _baseUrl, delayMs);
     
     int successCount = 0;
     int failCount = 0;
@@ -25,7 +24,6 @@ public class ApiService : IApiService {
     foreach (var record in records) {
       if (cancellationToken.IsCancellationRequested) break;
 
-      // Construct the URL with query parameters: /upsert?houseManifestNumber=blah&houseBillOfLadingNumber=blahblah
       var query = HttpUtility.ParseQueryString(string.Empty);
       query[Constants.ApiParameters.HouseManifestNumber] = record.HouseManifestNumber;
       query[Constants.ApiParameters.HouseBillOfLadingNumber] = record.HouseBillOfLadingNumber;
@@ -43,6 +41,10 @@ public class ApiService : IApiService {
       } catch (Exception ex) {
         failCount++;
         Log.Error(ex, "Error uploading record {Manifest}", record.HouseManifestNumber);
+      }
+
+      if (delayMs > 0) {
+        await Task.Delay(delayMs, cancellationToken);
       }
     }
 

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using Konsolidator.Cli.Services;
+using Microsoft.Extensions.Configuration;
 using Serilog;
 using Spectre.Console;
 using Spectre.Console.Cli;
@@ -13,13 +14,15 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
   private readonly IDataService _dataService;
   private readonly IValidationService _validator;
   private readonly IApiService _apiService;
+  private readonly IConfiguration _configuration;
 
-  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService, IValidationService validator, IApiService apiService) {
+  public MigrateCommand(ICsvParser parser, ITransformationService transformer, IDataService dataService, IValidationService validator, IApiService apiService, IConfiguration configuration) {
     _parser = parser;
     _transformer = transformer;
     _dataService = dataService;
     _validator = validator;
     _apiService = apiService;
+    _configuration = configuration;
   }
 
   public sealed class Settings : CommandSettings {
@@ -93,8 +96,9 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
     }
 
     if (!settings.DryRun) {
+      var delayMs = _configuration.GetValue<int>("Batch:ApiCallDelayMs");
       AnsiConsole.Status().Start("Uploading to API...", ctx => {
-        _apiService.UploadAsync(transformedRecords, cancellationToken).GetAwaiter().GetResult();
+        _apiService.UploadAsync(transformedRecords, delayMs, cancellationToken).GetAwaiter().GetResult();
       });
       _dataService.UpdateJobStatus(jobId, errors.Any() ? "CompletedWithErrors" : "Completed", transformedRecords.Count);
       AnsiConsole.MarkupLine($"[green]Success:[/] Migration job #{jobId} completed.");

@@ -28,6 +28,7 @@ public class Program {
       AnsiConsole.Write(new FigletText("Konsolidator").Centered().Color(Color.Green));
       
       var services = new ServiceCollection();
+      services.AddSingleton<IConfiguration>(configuration);
       services.AddSingleton<ICsvParser, CsvParser>();
       services.AddSingleton<ITransformationService, TransformationService>();
       services.AddSingleton<IValidationService, ValidationService>();
