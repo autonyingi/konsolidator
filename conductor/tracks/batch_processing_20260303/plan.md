@@ -1,0 +1,24 @@
+# Implementation Plan: Implement batch processing
+
+## Phase 1: Configuration & Services
+- [ ] Task: Update Configuration and Models
+    - [ ] Add `Batch` section to `appsettings.json`
+    - [ ] Update `ApiService` to accept `delayMs`
+- [ ] Task: Implement Batch File Service
+    - [ ] Create `IBatchFileService` and `BatchFileService`
+    - [ ] Implement file scanning and moving logic
+    - [ ] Write unit tests for file operations
+
+## Phase 2: Core Logic Enhancement
+- [ ] Task: Update ApiService with Rate Limiting
+    - [ ] Add `Task.Delay` in the upload loop
+    - [ ] Verify rate limiting with a simulated test
+- [ ] Task: Create MigrateBatchCommand
+    - [ ] Implement command to process multiple files
+    - [ ] Integrate `BatchFileService` for post-processing cleanup
+
+## Phase 3: CLI & Reporting
+- [ ] Task: Build Multi-file Progress UI
+    - [ ] Add summary table for batch results
+    - [ ] Improve logging for batch operations
+- [ ] Task: Conductor - User Manual Verification 'Batch Processing' (Protocol in workflow.md)
