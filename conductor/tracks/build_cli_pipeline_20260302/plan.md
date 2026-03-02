@@ -30,4 +30,4 @@
 ## Phase 4: Finalization
 - [x] Task: API Upload Placeholder (1bad459)
     - [ ] Implement service to "upload" (placeholder for actual API call)
-- [ ] Task: Conductor - User Manual Verification 'Phase 1-3' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Phase 1-3' (Protocol in workflow.md)

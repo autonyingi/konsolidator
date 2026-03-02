@@ -31,7 +31,11 @@ public class Program {
       services.AddSingleton<ICsvParser, CsvParser>();
       services.AddSingleton<ITransformationService, TransformationService>();
       services.AddSingleton<IValidationService, ValidationService>();
-      services.AddSingleton<IApiService, ApiService>();
+      
+      var apiEnv = configuration["Api:Environment"] ?? "Production";
+      var devUrl = configuration["Api:DevUrl"] ?? "http://localhost:9200/upsert";
+      var prodUrl = configuration["Api:ProdUrl"] ?? "";
+      services.AddSingleton<IApiService>(new ApiService(apiEnv, devUrl, prodUrl));
       
       var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
       services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
