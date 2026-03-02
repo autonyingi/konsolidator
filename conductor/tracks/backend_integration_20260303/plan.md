@@ -20,15 +20,15 @@
     - [ ] Add CORS support for development
 
 ## Phase 3: SSG and LAN Support
-- [ ] Task: Configure Next.js for SSG
+- [x] Task: Configure Next.js for SSG (fdf84b9)
     - [ ] Set `output: 'export'` in `next.config.mjs`
     - [ ] Implement `ApiConfig.ts` for dynamic URL resolution
-- [ ] Task: Serve Frontend from API
+- [x] Task: Serve Frontend from API (fdf84b9)
     - [ ] Configure `wwwroot` in Web.Api
     - [ ] Add static file and SPA fallback middleware
-- [ ] Task: Connect Frontend to Real API
+- [x] Task: Connect Frontend to Real API (fdf84b9)
     - [ ] Replace mock data in `HistoryView`
     - [ ] Replace mock logic in `MigrationView`
 
 ## Phase 4: Finalization
-- [ ] Task: Conductor - User Manual Verification 'End-to-End Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification (fdf84b9) 'End-to-End Integration' (Protocol in workflow.md)

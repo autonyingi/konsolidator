@@ -1,3 +1,4 @@
+using Konsolidator.Core.Models;
 using Konsolidator.Core.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,7 +33,7 @@ public class MigrationController : ControllerBase {
   }
 
   [HttpPost("execute")]
-  public async Task<IActionResult> ExecuteMigration([FromBody] MigrationRequest request) {
+  public IActionResult ExecuteMigration([FromBody] MigrationRequest request) {
     if (string.IsNullOrWhiteSpace(request.DirectoryPath)) {
       return BadRequest("Directory path is required.");
     }
@@ -42,7 +43,7 @@ public class MigrationController : ControllerBase {
       return NotFound("No files matching the pattern were found.");
     }
 
-    // Run migration in background (fire and forget for this simple version, or use a job queue)
+    // Run migration in background
     _ = Task.Run(async () => {
       var processedBase = _configuration.GetValue<string>("Batch:ProcessedFolderPath") ?? "processed";
       var delayMs = _configuration.GetValue<int>("Batch:ApiCallDelayMs");
@@ -50,7 +51,7 @@ public class MigrationController : ControllerBase {
       foreach (var file in files) {
         try {
           var rawRecords = _parser.Parse(file).ToList();
-          var transformedRecords = new List<Core.Models.TransformedRecord>();
+          var transformedRecords = new List<TransformedRecord>();
 
           foreach (var raw in rawRecords) {
             var transformed = _transformer.Transform(raw);

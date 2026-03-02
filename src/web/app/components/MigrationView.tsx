@@ -4,21 +4,43 @@ import React, { useState, useRef } from 'react';
 import ZestTextbox from 'jattac.libs.web.zest-textbox';
 import ZestButton from 'jattac.libs.web.zest-button';
 import { ZestResponsiveLayout } from 'jattac.libs.web.zest-responsive-layout';
+import { getApiBaseUrl } from '../utils/ApiConfig';
 
 export function MigrationView() {
   const [sourcePath, setSourcePath] = useState('');
+  const [pattern, setPattern] = useState('*.csv');
   const [isProcessing, setIsProcessing] = useState(false);
   const [sidePaneVisible, setSidePaneVisible] = useState(false);
+  const [apiResponse, setApiResponse] = useState<any>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
 
-  const handleLaunch = () => {
+  const handleLaunch = async () => {
     if (!sourcePath) return;
     setIsProcessing(true);
     setSidePaneVisible(true);
     
-    setTimeout(() => {
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/migration/execute`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ directoryPath: sourcePath, pattern: pattern })
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        setApiResponse(result);
+      } else {
+        const error = await response.text();
+        alert(`Migration failed: ${error}`);
+        setSidePaneVisible(false);
+      }
+    } catch (error) {
+      console.error('Migration error:', error);
+      alert('An error occurred during migration initialization.');
+      setSidePaneVisible(false);
+    } finally {
       setIsProcessing(false);
-    }, 3000);
+    }
   };
 
   const handleFolderSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -43,27 +65,22 @@ export function MigrationView() {
                 <div style={{ height: '4px', background: 'var(--border)', borderRadius: '2px', width: '100%', marginBottom: '1.5rem', overflow: 'hidden' }}>
                   <div className="dopamine-gradient" style={{ height: '100%', width: '100%' }}></div>
                 </div>
-                <h4 style={{ marginBottom: '0.5rem', fontSize: '1rem' }}>Processing Data Records</h4>
+                <h4 style={{ marginBottom: '0.5rem', fontSize: '1rem' }}>Initializing Migration</h4>
                 <p style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)', lineHeight: 1.5 }}>
-                  The system is currently transforming and validating records from source: <strong>{sourcePath}</strong>.
+                  The server is scanning and preparing records from: <strong>{sourcePath}</strong>.
                 </p>
-                <div style={{ marginTop: '2rem', padding: '1rem', background: 'var(--muted)', borderRadius: 'var(--radius)', fontSize: '0.75rem', border: '1px solid var(--border)', fontFamily: 'monospace' }}>
-                  [INFO] Establishing API connection...<br/>
-                  [INFO] record_index: 142/269<br/>
-                  [INFO] status: transformation_active
-                </div>
               </div>
-            ) : (
+            ) : apiResponse ? (
               <div className="animate-fade-in" style={{ padding: '1rem 0' }}>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--success)' }}>Job Completed Successfully</h3>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--success)' }}>Process Started Successfully</h3>
                 <p style={{ color: 'var(--muted-foreground)', fontSize: '0.85rem', margin: '1rem 0 2rem 0', lineHeight: 1.5 }}>
-                  The migration process has finalized. All transformed records have been verified and persisted to the target API endpoint.
+                  {apiResponse.message} The transformation engine is processing the batch in the background. Check the Audit History for results.
                 </p>
                 <ZestButton zest={{ semanticType: 'confirm', visualOptions: { stretch: true } }} onClick={() => setSidePaneVisible(false)}>
-                  Acknowledge and Close
+                  Acknowledge
                 </ZestButton>
               </div>
-            )}
+            ) : null}
           </div>
         )
       }}
@@ -118,6 +135,8 @@ export function MigrationView() {
               </label>
               <ZestTextbox 
                 placeholder="e.g. *.csv"
+                value={pattern}
+                onChange={(e) => setPattern(e.target.value)}
                 maxLength={50}
               />
             </div>
