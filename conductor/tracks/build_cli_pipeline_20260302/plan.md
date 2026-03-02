@@ -4,7 +4,7 @@
 - [x] Task: Initialize .NET 8.0 Console Application (25a8132)
     - [~] Create project structure
     - [~] Install dependencies (Spectre.Console, Microsoft.Data.Sqlite, etc.)
-- [ ] Task: Set up Logging and Configuration
+- [~] Task: Set up Logging and Configuration
     - [ ] Implement Serilog/Audit Logging
     - [ ] Define `appsettings.json` for API endpoints and transformation rules
 
