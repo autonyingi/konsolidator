@@ -1,4 +1,4 @@
-namespace Konsolidator.Cli.Services;
+namespace Konsolidator.Core.Services;
 
 public interface IBatchFileService {
   IEnumerable<string> GetPendingFiles(string directoryPath, string pattern);

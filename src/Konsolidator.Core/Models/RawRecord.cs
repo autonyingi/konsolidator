@@ -1,4 +1,4 @@
-namespace Konsolidator.Cli.Models;
+namespace Konsolidator.Core.Models;
 
 public class RawRecord {
   public string RawContent { get; set; } = string.Empty;

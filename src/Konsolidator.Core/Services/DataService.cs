@@ -1,7 +1,7 @@
-using Konsolidator.Cli.Models;
+using Konsolidator.Core.Models;
 using Microsoft.Data.Sqlite;
 
-namespace Konsolidator.Cli.Services;
+namespace Konsolidator.Core.Services;
 
 public class DataService : IDataService {
   private readonly string _connectionString;

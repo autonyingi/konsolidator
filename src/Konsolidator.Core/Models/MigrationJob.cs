@@ -1,4 +1,4 @@
-namespace Konsolidator.Cli.Models;
+namespace Konsolidator.Core.Models;
 
 public class MigrationJob {
   public int Id { get; set; }

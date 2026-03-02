@@ -1,6 +1,6 @@
 using FluentAssertions;
-using Konsolidator.Cli.Models;
-using Konsolidator.Cli.Services;
+using Konsolidator.Core.Models;
+using Konsolidator.Core.Services;
 using Xunit;
 
 namespace Konsolidator.Tests;

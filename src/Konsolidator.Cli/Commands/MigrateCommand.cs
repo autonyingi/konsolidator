@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using Konsolidator.Cli.Services;
+using Konsolidator.Core.Models;
+using Konsolidator.Core.Services;
 using Microsoft.Extensions.Configuration;
 using Serilog;
 using Spectre.Console;
@@ -55,7 +56,7 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
     }
 
     var rawRecords = _parser.Parse(settings.SourceFile).ToList();
-    var transformedRecords = new List<Models.TransformedRecord>();
+    var transformedRecords = new List<TransformedRecord>();
     var errors = new List<string>();
 
     AnsiConsole.MarkupLine($"[blue]Info:[/] Found {rawRecords.Count} records to process.");
@@ -109,9 +110,9 @@ public class MigrateCommand : AsyncCommand<MigrateCommand.Settings> {
     return Task.FromResult(0);
   }
 
-  private void SaveToCsv(IEnumerable<Models.TransformedRecord> records, string path) {
+  private void SaveToCsv(IEnumerable<TransformedRecord> records, string path) {
     using var writer = new StreamWriter(path);
-    writer.WriteLine($"\"{nameof(Models.TransformedRecord.HouseManifestNumber)}\",\"{nameof(Models.TransformedRecord.UnusedValue)}\",\"{nameof(Models.TransformedRecord.HouseBillOfLadingNumber)}\"");
+    writer.WriteLine($"\"{nameof(TransformedRecord.HouseManifestNumber)}\",\"{nameof(TransformedRecord.UnusedValue)}\",\"{nameof(TransformedRecord.HouseBillOfLadingNumber)}\"");
     foreach (var record in records) {
       writer.WriteLine($"\"{record.HouseManifestNumber}\",\"{record.UnusedValue}\",\"{record.HouseBillOfLadingNumber}\"");
     }

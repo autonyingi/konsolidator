@@ -1,4 +1,4 @@
-﻿namespace Konsolidator.Tests;
+namespace Konsolidator.Tests;
 
 public class UnitTest1
 {

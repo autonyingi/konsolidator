@@ -1,11 +1,11 @@
 # Implementation Plan: Backend Integration and SSG Deployment
 
-## Phase 1: Refactor to Core Library
-- [ ] Task: Create Konsolidator.Core Project
+## Phase 1: Refactor to Core Library [checkpoint: 970b9a0]
+- [x] Task: Create Konsolidator.Core Project (970b9a0)
     - [ ] Initialize class library
     - [ ] Move Models and Services from Cli to Core
     - [ ] Update Cli project to reference Core
-- [ ] Task: Verify Cli and Tests
+- [x] Task: Verify Cli and Tests (970b9a0)
     - [ ] Fix namespaces and references
     - [ ] Ensure `dotnet test` passes
 

@@ -1,6 +1,6 @@
-using Konsolidator.Cli.Models;
+using Konsolidator.Core.Models;
 
-namespace Konsolidator.Cli.Services;
+namespace Konsolidator.Core.Services;
 
 public class TransformationService : ITransformationService {
   public TransformedRecord Transform(RawRecord rawRecord) {

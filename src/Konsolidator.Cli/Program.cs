@@ -1,6 +1,6 @@
 using Konsolidator.Cli.Commands;
 using Konsolidator.Cli.Infrastructure;
-using Konsolidator.Cli.Services;
+using Konsolidator.Core.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;

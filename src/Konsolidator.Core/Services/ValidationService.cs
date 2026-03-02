@@ -1,6 +1,10 @@
-using Konsolidator.Cli.Models;
+using Konsolidator.Core.Models;
 
-namespace Konsolidator.Cli.Services;
+namespace Konsolidator.Core.Services;
+
+public interface IValidationService {
+  bool Validate(TransformedRecord record, out string[] errors);
+}
 
 public class ValidationService : IValidationService {
   public bool Validate(TransformedRecord record, out string[] errors) {

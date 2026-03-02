@@ -1,5 +1,5 @@
 using FluentAssertions;
-using Konsolidator.Cli.Services;
+using Konsolidator.Core.Services;
 using Xunit;
 
 namespace Konsolidator.Tests;

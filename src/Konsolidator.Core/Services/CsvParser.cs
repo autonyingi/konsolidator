@@ -1,6 +1,6 @@
-using Konsolidator.Cli.Models;
+using Konsolidator.Core.Models;
 
-namespace Konsolidator.Cli.Services;
+namespace Konsolidator.Core.Services;
 
 public class CsvParser : ICsvParser {
   public IEnumerable<RawRecord> Parse(string filePath) {

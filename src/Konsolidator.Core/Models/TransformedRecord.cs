@@ -1,4 +1,4 @@
-namespace Konsolidator.Cli.Models;
+namespace Konsolidator.Core.Models;
 
 public class TransformedRecord {
   public string HouseManifestNumber { get; set; } = string.Empty;

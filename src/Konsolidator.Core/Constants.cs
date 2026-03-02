@@ -1,4 +1,4 @@
-namespace Konsolidator.Cli;
+namespace Konsolidator.Core;
 
 public static class Constants {
   public const string RecordDelimiter = "-";

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using Konsolidator.Cli.Services;
+using Konsolidator.Core.Models;
+using Konsolidator.Core.Services;
 using Microsoft.Extensions.Configuration;
 using Serilog;
 using Spectre.Console;
@@ -72,7 +73,7 @@ public class MigrateBatchCommand : AsyncCommand<MigrateBatchCommand.Settings> {
       
       try {
         var rawRecords = _parser.Parse(file).ToList();
-        var transformedRecords = new List<Models.TransformedRecord>();
+        var transformedRecords = new List<TransformedRecord>();
         var errors = new List<string>();
 
         // Step 1: Transform
