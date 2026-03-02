@@ -30,6 +30,7 @@ public class Program {
       var services = new ServiceCollection();
       services.AddSingleton<IConfiguration>(configuration);
       services.AddSingleton<ICsvParser, CsvParser>();
+      services.AddSingleton<IBatchFileService, BatchFileService>();
       services.AddSingleton<ITransformationService, TransformationService>();
       services.AddSingleton<IValidationService, ValidationService>();
       
@@ -52,7 +53,9 @@ public class Program {
       
       app.Configure(config => {
         config.AddCommand<MigrateCommand>("migrate")
-              .WithDescription("Migrate data from a source file to structured format and database.");
+              .WithDescription("Migrate data from a single source file.");
+        config.AddCommand<MigrateBatchCommand>("migrate-batch")
+              .WithDescription("Migrate data from all matching files in a directory.");
       });
 
       return app.Run(args);
