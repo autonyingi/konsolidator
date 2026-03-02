@@ -1,10 +1,10 @@
 # Implementation Plan: Delightful Web Dashboard
 
 ## Phase 1: Project Initialization (Web)
-- [ ] Task: Scaffold Next.js Project
+- [x] Task: Scaffold Next.js Project (53971dd)
     - [ ] Create `src/web` directory
     - [ ] Initialize Next.js with TypeScript and Vanilla CSS
-- [ ] Task: Install Zest UI Components
+- [x] Task: Install Zest UI Components (53971dd)
     - [ ] Install specified npm packages
     - [ ] Set up global CSS and theme variables (pleasant colors)
 
