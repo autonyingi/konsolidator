@@ -4,7 +4,7 @@
 - [x] Task: Update Configuration and Models (b7b7b9b)
     - [ ] Add `Batch` section to `appsettings.json`
     - [ ] Update `ApiService` to accept `delayMs`
-- [~] Task: Implement Batch File Service
+- [x] Task: Implement Batch File Service (111461f)
     - [ ] Create `IBatchFileService` and `BatchFileService`
     - [ ] Implement file scanning and moving logic
     - [ ] Write unit tests for file operations
