@@ -10,7 +10,7 @@
     - [ ] Write unit tests for file operations
 
 ## Phase 2: Core Logic Enhancement
-- [~] Task: Update ApiService with Rate Limiting
+- [x] Task: Update ApiService with Rate Limiting (da327ba)
     - [ ] Add `Task.Delay` in the upload loop
     - [ ] Verify rate limiting with a simulated test
 - [ ] Task: Create MigrateBatchCommand
