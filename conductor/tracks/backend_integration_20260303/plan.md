@@ -10,11 +10,11 @@
     - [ ] Ensure `dotnet test` passes
 
 ## Phase 2: Web API Implementation
-- [ ] Task: Create Konsolidator.Web.Api Project
+- [x] Task: Create Konsolidator.Web.Api Project (7833e27)
     - [ ] Initialize ASP.NET Core project
     - [ ] Reference Core library
     - [ ] Register core services in DI
-- [ ] Task: Implement API Controllers
+- [x] Task: Implement API Controllers (7833e27)
     - [ ] `MigrationController` (Execute jobs)
     - [ ] `AuditController` (Fetch history)
     - [ ] Add CORS support for development

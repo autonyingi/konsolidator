@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konsolidator.Tests", "tests
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konsolidator.Core", "src\Konsolidator.Core\Konsolidator.Core.csproj", "{ED9663C0-FD80-4A82-913B-D23640EE98B2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konsolidator.Web.Api", "src\Konsolidator.Web.Api\Konsolidator.Web.Api.csproj", "{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +61,18 @@ Global
 		{ED9663C0-FD80-4A82-913B-D23640EE98B2}.Release|x64.Build.0 = Release|Any CPU
 		{ED9663C0-FD80-4A82-913B-D23640EE98B2}.Release|x86.ActiveCfg = Release|Any CPU
 		{ED9663C0-FD80-4A82-913B-D23640EE98B2}.Release|x86.Build.0 = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|x64.Build.0 = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Debug|x86.Build.0 = Debug|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|x64.ActiveCfg = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|x64.Build.0 = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|x86.ActiveCfg = Release|Any CPU
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,5 +81,6 @@ Global
 		{FA37DA9C-D083-4C98-AE03-548E9DEB60A0} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{13B5AAF0-9D9A-4B64-950B-8C9923F98A6F} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{ED9663C0-FD80-4A82-913B-D23640EE98B2} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{B1F46CCC-941D-45DA-8FB9-F6E2DD779C36} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
