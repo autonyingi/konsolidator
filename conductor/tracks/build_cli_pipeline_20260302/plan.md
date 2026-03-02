@@ -15,7 +15,7 @@
 - [x] Task: Implement Transformation Engine (52e44a4)
     - [ ] Create rule-based string splitter (Segment 1, Segment 2, Segment 3)
     - [ ] Write unit tests for transformation logic
-- [ ] Task: Implement Local Storage (SQLite)
+- [~] Task: Implement Local Storage (SQLite)
     - [ ] Define database schema for job metadata
     - [ ] Implement data persistence for processed records
 
