@@ -1,18 +1,18 @@
 # Implementation Plan: Windows Installer Generation
 
 ## Phase 1: Preparation
-- [ ] Task: Generate Release Build
+- [x] Task: Generate Release Build (680683d)
     - [ ] Perform `dotnet publish` for `Konsolidator.Web.Api`
     - [ ] Verify `wwwroot` inclusion in published output
-- [ ] Task: Create License and Disclaimer
+- [x] Task: Create License and Disclaimer (680683d)
     - [ ] Draft `LICENSE.txt` with liability clauses
 
 ## Phase 2: Installer Scripting
-- [ ] Task: Create Inno Setup Script
+- [x] Task: Create Inno Setup Script (680683d)
     - [ ] Define application metadata and versioning
     - [ ] Implement file copying logic
     - [ ] Add shortcut and icons configuration
     - [ ] Add "Run after install" checkbox logic
 
 ## Phase 3: Verification
-- [ ] Task: Conductor - User Manual Verification 'Installer Flow' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification (680683d) 'Installer Flow' (Protocol in workflow.md)

@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: installer_generation_20260303**
+- [~] **Track: installer_generation_20260303**
   *Link: [./conductor/tracks/installer_generation_20260303/](./conductor/tracks/installer_generation_20260303/)*
