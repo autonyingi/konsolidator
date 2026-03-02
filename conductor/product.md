@@ -21,8 +21,16 @@ A versatile data migration tool designed to bridge the gap between file-based da
 - **API Integration:** Securely push transformed data to REST or GraphQL endpoints.
 - **Transformation Engine:** A rule-based engine for complex data mapping and logic.
 - **Validation Suite:** Built-in checks for data types, formats, and duplicates.
-- **Staged Rollout:** Initial implementation as a CLI tool, followed by a Web Dashboard integration.
+- **Batch Processing:** Ability to process multiple files in a single run with automatic archiving.
+- **Staged Rollout:** Initial implementation as a CLI tool, followed by a Web Dashboard integration using the Zest UI library.
 
 ## Scope & Constraints
 - **Primary Focus:** Small to Medium datasets (up to a few GBs) optimized for local processing.
 - **Execution:** Phase 1: CLI; Phase 2: Web Dashboard.
+
+## Roadmap: Phase 2 - Web Dashboard
+The Web Dashboard will provide a visual interface for managing migration jobs, built using specialized components for a professional look and feel:
+- **Responsive Layout:** Using `zest-responsive-layout` for a cross-device experience.
+- **Data Input:** Utilizing `zest-textbox` and `zest-button` for configuration.
+- **Navigation:** Integrated `zest-sidekick-menu` for easy access to history and settings.
+- **Data Visualization:** Presenting job status via `responsive-table` and `overflow-menu`.
