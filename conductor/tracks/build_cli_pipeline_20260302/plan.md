@@ -23,7 +23,7 @@
 - [x] Task: Build Spectre.Console Interface (1bad749)
     - [ ] Implement interactive command loop
     - [ ] Add progress bars and colorful logging
-- [~] Task: Implement Dry Run & Validation
+- [x] Task: Implement Dry Run & Validation (b016f27)
     - [ ] Create validation logic for the intermediary CSV
     - [ ] Add `---dry-run` flag to the CLI
 
