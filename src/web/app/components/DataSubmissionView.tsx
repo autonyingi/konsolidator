@@ -17,6 +17,29 @@ export function DataSubmissionView() {
   const [billOfLadingNumber, setBillOfLadingNumber] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [errors, setErrors] = useState<{ manifest?: string; bl?: string }>({});
+
+  const validate = () => {
+    const newErrors: { manifest?: string; bl?: string } = {};
+    const alphanumericRegex = /^[a-z0-9]+$/i;
+
+    if (!manifestNumber) {
+      newErrors.manifest = 'Manifest Number is required';
+    } else if (manifestNumber.length < 5) {
+      newErrors.manifest = 'Manifest Number must be at least 5 characters';
+    } else if (!alphanumericRegex.test(manifestNumber)) {
+      newErrors.manifest = 'Manifest Number must be alphanumeric';
+    }
+
+    if (!billOfLadingNumber) {
+      newErrors.bl = 'Bill of Lading Number is required';
+    } else if (!alphanumericRegex.test(billOfLadingNumber)) {
+      newErrors.bl = 'Bill of Lading Number must be alphanumeric';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const addToast = (message: string, type: 'success' | 'error') => {
     const id = Date.now();
@@ -27,8 +50,7 @@ export function DataSubmissionView() {
   };
 
   const handleProcess = async () => {
-    if (!manifestNumber || !billOfLadingNumber) {
-      addToast('Both Manifest and Bill of Lading numbers are required.', 'error');
+    if (!validate()) {
       return;
     }
 
@@ -96,9 +118,21 @@ export function DataSubmissionView() {
             <ZestTextbox 
               placeholder="Enter manifest ID (e.g., 2025MSAHI...)"
               value={manifestNumber}
-              onChange={(e) => setManifestNumber(e.target.value)}
+              onChange={(e) => {
+                setManifestNumber(e.target.value);
+                if (errors.manifest) setErrors(prev => ({ ...prev, manifest: undefined }));
+              }}
               maxLength={50}
             />
+            {errors.manifest && (
+              <motion.span 
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}
+              >
+                {errors.manifest}
+              </motion.span>
+            )}
           </div>
 
           <div>
@@ -108,9 +142,21 @@ export function DataSubmissionView() {
             <ZestTextbox 
               placeholder="Enter Bill of Lading ID"
               value={billOfLadingNumber}
-              onChange={(e) => setBillOfLadingNumber(e.target.value)}
+              onChange={(e) => {
+                setBillOfLadingNumber(e.target.value);
+                if (errors.bl) setErrors(prev => ({ ...prev, bl: undefined }));
+              }}
               maxLength={50}
             />
+            {errors.bl && (
+              <motion.span 
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}
+              >
+                {errors.bl}
+              </motion.span>
+            )}
           </div>
 
           <div style={{ marginTop: '1rem' }}>
