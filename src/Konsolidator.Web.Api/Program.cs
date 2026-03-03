@@ -72,4 +72,7 @@ app.MapFallbackToFile("index.html");
 app.UseAuthorization();
 app.MapControllers();
 
+var serverUrls = builder.Configuration["Urls"] ?? "http://localhost:5000";
+Log.Information("Konsolidator Web API starting. Configured to listen on: {Urls}", serverUrls);
+
 app.Run();
