@@ -18,15 +18,6 @@ public class ApiService : IApiService {
   public async Task<bool> UploadAsync(IEnumerable<TransformedRecord> records, int delayMs, CancellationToken cancellationToken) {
     Log.Information("Starting upload to {Environment} API: {Url} (Delay: {Delay}ms)", _environment, _baseUrl, delayMs);
     
-    // For now, if Production, we simulate success to keep the core functional without a real prod URL
-    if (_environment.Equals("Production", StringComparison.OrdinalIgnoreCase)) {
-      foreach (var record in records) {
-        if (cancellationToken.IsCancellationRequested) break;
-        if (delayMs > 0) await Task.Delay(delayMs, cancellationToken);
-      }
-      return true;
-    }
-
     int successCount = 0;
     int failCount = 0;
 
@@ -38,7 +29,7 @@ public class ApiService : IApiService {
       query[Constants.ApiParameters.HouseBillOfLadingNumber] = record.HouseBillOfLadingNumber;
       
       var url = $"{_baseUrl}?{query}";
-      
+      Log.Information($"Calling: {url}");
       try {
         var response = await _httpClient.GetAsync(url, cancellationToken);
         var responseContent = await response.Content.ReadAsStringAsync(cancellationToken);

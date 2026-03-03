@@ -1,8 +1,0 @@
-{
-  "track_id": "project_templating_20260303",
-  "type": "feature",
-  "status": "new",
-  "created_at": "2026-03-04T00:04:00Z",
-  "updated_at": "2026-03-04T00:04:00Z",
-  "description": "Cross-Platform Project Templating and Generator CLI: Create a standalone template and CLI for bootstrapping new projects."
-}

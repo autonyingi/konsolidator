@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "./ThemeProvider";
 import { ZestUIProvider } from "./components/ZestUIProvider";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "Konsolidator | Dashboard",
@@ -19,6 +20,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ZestUIProvider>
             {children}
+            <Toaster position="bottom-right" />
           </ZestUIProvider>
         </ThemeProvider>
       </body>

@@ -21,8 +21,8 @@ This phase focuses on creating the new, beautiful single-screen component using 
 ## Phase 3: Integration and Simplification
 This phase integrates the new view as the default landing page and simplifies the navigation.
 
-- [ ] Task: Update `DashboardShell.tsx` to simplify the sidekick menu to "Data Submission" only
-- [ ] Task: Update `page.tsx` to set `DataSubmissionView` as the default landing page
-- [ ] Task: Hide existing views (`MigrationView`, `HistoryView`) from navigation while keeping them in code
-- [ ] Task: Verify end-to-end flow from UI to Backend for a single record
+- [x] Task: Update `DashboardShell.tsx` to simplify the sidekick menu to "Data Submission" only
+- [x] Task: Update `page.tsx` to set `DataSubmissionView` as the default landing page 878ddbf
+- [x] Task: Hide existing views (`MigrationView`, `HistoryView`) from navigation while keeping them in code
+- [~] Task: Verify end-to-end flow from UI to Backend for a single record
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Integration and Simplification' (Protocol in workflow.md)

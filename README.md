@@ -1,70 +1,26 @@
-# Konsolidator: Data Migration & Transformation Tool
+# Konsolidator: Enterprise Data Migration & Transformation
 
-Konsolidator is a powerful, reliable tool designed to take your raw data files (like CSVs) and automatically transform, validate, and upload them to your web services (APIs). 
+Konsolidator is a high-performance data ingestion and transformation platform designed for the secure movement of structured information between local file-based sources and RESTful API endpoints. The system is engineered to maintain data integrity through rigorous validation protocols and rule-based transformation logic.
 
-Built for accuracy and ease of use, it handles the complex "cleaning" and "splitting" of data so you don't have to do it manually.
+## Core Capabilities
 
----
+### 1. High-Fidelity Data Transformation
+The platform facilitates complex record splitting and merging operations. Structured text strings are parsed according to enterprise business rules into distinct, actionable data fields (e.g., Manifest Numbers, Bill of Lading identifiers, and internal routing codes).
 
-## 🌟 Key Features & Capabilities
+### 2. Automated Validation and Compliance
+Konsolidator enforces strict data compliance checks prior to transmission. The validation engine identifies length discrepancies, character violations, and missing required fields, providing detailed audit feedback to ensure only clean data reaches the target system.
 
-### 1. Intelligent Data Transformation
-Konsolidator can take complex, structured text and split it into meaningful fields.
-*   **Example:** It can take a code like `2025MSAHI0982615-GBLGP-AKMSAF0475` and automatically split it into:
-    *   **Manifest Number:** `2025MSAHI0982615`
-    *   **Internal Code:** `GBLGP`
-    *   **Bill of Lading:** `AKMSAF0475`
+### 3. Batch Ingestion and Processing
+Designed for operational efficiency, the system supports large-scale batch processing. Users can target entire directories for automated scanning and sequential processing of all relevant data files.
 
-### 2. Automatic Data Validation
-The tool checks your data before it ever hits the web service. If a piece of data is too short or missing a required part, Konsolidator will flag it and let you know exactly where the problem is.
-*   **Example:** If a Manifest Number is missing or doesn't meet the required length, you'll see a clear warning in the summary.
+### 4. Reliable Persistence and Auditing
+To maintain operational continuity and prevent redundant processing, successfully migrated files are automatically archived with precise timestamps. All system actions, errors, and API responses are recorded in comprehensive, daily-rotating audit logs.
 
-### 3. Batch Processing (Multi-File)
-Have 50 files to process? No problem. Konsolidator can scan an entire folder and process every single file one after another.
-*   **Example:** Simply tell the tool to look in your "Downloads" folder, and it will find and migrate every CSV file it finds.
+### 5. Architectural Robustness
+- **C# .NET 9 Backend:** Provides a high-performance, type-safe execution environment.
+- **Next.js Frontend:** Delivers a modern, responsive web dashboard for visual oversight.
+- **Secure Data Storage:** Utilizes SQLite for metadata management, with automatic redirection to localized application data folders to ensure compliance with Windows permission standards.
 
-### 4. Automatic File Archiving
-To keep things organized, successfully processed files are automatically moved to a "processed" folder with a timestamp. This ensures you never process the same file twice.
-*   **Example:** After a successful run, your file `report.csv` will be safely tucked away in `processed/20260303_1200/report.csv`.
+## Deployment Overview
 
-### 5. Respectful Rate Limiting
-To prevent overwhelming your web services, Konsolidator injects a small, configurable pause between every single record it uploads.
-*   **Example:** It can wait half a second (500ms) between each item to ensure a smooth, error-free transfer.
-
-### 6. Environment Awareness
-The tool automatically knows whether it's running on a developer's machine or on a user's desktop, switching to the correct "Home" or "Work" web address automatically.
-
----
-
-## 🚀 How to Use (Examples)
-
-### Migrating a Single File
-If you have one specific file to move:
-```bash
-konsolidator migrate "my_data.csv"
-```
-
-### Migrating a Whole Folder (Batch)
-To process all CSV files in your current folder:
-```bash
-konsolidator migrate-batch . --pattern "*.csv"
-```
-
-### Safety First: Dry Run
-Want to see what *would* happen without actually moving any files or uploading data? Use the "Dry Run" flag:
-```bash
-konsolidator migrate "my_data.csv" --dry-run
-```
-
----
-
-## 🗓️ Roadmap: Phase 2 Web Dashboard
-We are currently building a professional Web Dashboard to make managing these jobs even easier. The dashboard will feature:
-*   **A Modern, Responsive Interface:** Built with the Zest UI library for a seamless experience on any device.
-*   **Visual Progress Tracking:** See exactly which files are done and which need attention.
-*   **Interactive Data Tables:** Browse your migration history with ease.
-
----
-
-## 📝 Audit & Logs
-Every action Konsolidator takes is logged in the `logs/` directory. If something goes wrong, the logs provide a timestamped history of exactly what happened, making troubleshooting simple.
+The solution is distributed via a professional Windows installer generated by Inno Setup. It includes automated prerequisite detection for the .NET runtime and configures both the Command Line Interface (CLI) and the Web Dashboard for enterprise-wide accessibility.

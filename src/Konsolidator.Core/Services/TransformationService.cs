@@ -3,6 +3,14 @@ using Konsolidator.Core.Models;
 namespace Konsolidator.Core.Services;
 
 public class TransformationService : ITransformationService {
+
+  private string ToAlphanumeric(string input)
+  {
+    if (string.IsNullOrEmpty(input))
+      return string.Empty;
+
+    return new string(input.Where(char.IsLetterOrDigit).ToArray());
+  }
   public TransformedRecord Transform(RawRecord rawRecord) {
     if (string.IsNullOrWhiteSpace(rawRecord.RawContent)) {
       throw new ArgumentException("Raw content cannot be empty", nameof(rawRecord));
@@ -15,9 +23,9 @@ public class TransformationService : ITransformationService {
     }
 
     return new TransformedRecord {
-      HouseManifestNumber = segments[0].Trim(),
-      UnusedValue = segments[1].Trim(),
-      HouseBillOfLadingNumber = segments[2].Trim()
+      HouseManifestNumber = ToAlphanumeric(segments[0].Trim()),
+      UnusedValue = ToAlphanumeric(segments[1].Trim()),
+      HouseBillOfLadingNumber = ToAlphanumeric(segments[2].Trim())
     };
   }
 }
