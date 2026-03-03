@@ -4,6 +4,12 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configure binding URLs from config
+var urls = builder.Configuration["Urls"];
+if (!string.IsNullOrEmpty(urls)) {
+    builder.WebHost.UseUrls(urls);
+}
+
 // Configure Serilog
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
