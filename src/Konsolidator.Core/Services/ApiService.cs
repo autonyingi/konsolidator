@@ -41,11 +41,16 @@ public class ApiService : IApiService {
       
       try {
         var response = await _httpClient.GetAsync(url, cancellationToken);
+        var responseContent = await response.Content.ReadAsStringAsync(cancellationToken);
+
         if (response.IsSuccessStatusCode) {
           successCount++;
+          Log.Information("Successfully uploaded record {Manifest}. Status: {StatusCode}. Response: {Response}", 
+              record.HouseManifestNumber, (int)response.StatusCode, responseContent);
         } else {
           failCount++;
-          Log.Warning("Failed to upload record {Manifest}: {StatusCode}", record.HouseManifestNumber, response.StatusCode);
+          Log.Warning("Failed to upload record {Manifest}. Status: {StatusCode}. Response: {Response}", 
+              record.HouseManifestNumber, (int)response.StatusCode, responseContent);
         }
       } catch (Exception ex) {
         failCount++;

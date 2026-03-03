@@ -42,18 +42,11 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: deskto
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-function IsDotNet9Installed: Boolean;
-var
-  InstalledVersion: String;
+function IsDotNetInstalled: Boolean;
 begin
-  // Check for .NET 9.0 Desktop Runtime in Registry
-  // This is the standard path for .NET Core / 5+ runtimes
-  Result := RegQueryStringValue(HKEY_LOCAL_MACHINE, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedhost', 'Version', InstalledVersion);
-  if Result then
-  begin
-    // Check if the version starts with '9.'
-    Result := Pos('9.', InstalledVersion) = 1;
-  end;
+  // Check for any .NET Core/5+ shared host
+  // This usually means at least one runtime or SDK is installed
+  Result := RegKeyExists(HKEY_LOCAL_MACHINE, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedhost');
 end;
 
 function InitializeSetup: Boolean;
@@ -62,9 +55,9 @@ var
 begin
   Result := True;
   
-  if not IsDotNet9Installed() then
+  if not IsDotNetInstalled() then
   begin
-    if MsgBox('Konsolidator Enterprise requires .NET 9.0 Runtime which was not detected.' + #13#10#13#10 +
+    if MsgBox('Konsolidator Enterprise requires .NET Runtime (v9.0 or later recommended) which was not detected.' + #13#10#13#10 +
               'Would you like to visit the download page now?', mbConfirmation, MB_YESNO) = IDYES then
     begin
       ShellExec('open', 'https://dotnet.microsoft.com/download/dotnet/9.0', '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
