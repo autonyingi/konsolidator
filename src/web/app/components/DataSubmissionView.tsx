@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import ZestTextbox from 'jattac.libs.web.zest-textbox';
 import ZestButton from 'jattac.libs.web.zest-button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,6 +19,11 @@ export function DataSubmissionView() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [errors, setErrors] = useState<{ manifest?: string; bl?: string }>({});
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const validate = () => {
     const newErrors: { manifest?: string; bl?: string } = {};
@@ -51,35 +57,26 @@ export function DataSubmissionView() {
 
   const handleProcess = async () => {
     if (!validate()) {
-      return;
+      throw new Error('Validation failed');
     }
 
-    setIsProcessing(true);
-    try {
-      const response = await fetch(`${getApiBaseUrl()}/migration/process-single`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          houseManifestNumber: manifestNumber,
-          houseBillOfLadingNumber: billOfLadingNumber
-        })
-      });
+    const response = await fetch(`${getApiBaseUrl()}/migration/process-single`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        houseManifestNumber: manifestNumber,
+        houseBillOfLadingNumber: billOfLadingNumber
+      })
+    });
 
-      if (response.ok) {
-        addToast('Record processed successfully!', 'success');
-        setManifestNumber('');
-        setBillOfLadingNumber('');
-      } else {
-        const error = await response.json();
-        const errorMessage = error.Errors ? error.Errors.join(', ') : (error.Message || 'Failed to process record');
-        addToast(`Error: ${errorMessage}`, 'error');
-      }
-    } catch (error) {
-      console.error('Submission error:', error);
-      addToast('An unexpected error occurred.', 'error');
-    } finally {
-      setIsProcessing(false);
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      const errorMessage = errorData.Errors ? errorData.Errors.join(', ') : (errorData.Message || 'Failed to process record');
+      throw new Error(errorMessage);
     }
+
+    setManifestNumber('');
+    setBillOfLadingNumber('');
   };
 
   const isFormInvalid = !manifestNumber || 
@@ -99,7 +96,7 @@ export function DataSubmissionView() {
           Data Submission
         </h2>
         <p style={{ color: 'var(--muted-foreground)', fontSize: '1.1rem', marginBottom: '3rem' }}>
-          Execute a high-fidelity record transformation for individual data points.
+          Push Data To AKL International
         </p>
 
         <motion.div 
@@ -124,7 +121,7 @@ export function DataSubmissionView() {
               House Manifest Number
             </label>
             <ZestTextbox 
-              placeholder="Enter manifest ID"
+              placeholder="Enter Manifest Number"
               value={manifestNumber}
               onChange={(e) => {
                 setManifestNumber(e.target.value);
@@ -141,10 +138,10 @@ export function DataSubmissionView() {
 
           <div>
             <label style={{ display: 'block', marginBottom: '1rem', fontWeight: 700, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--primary)' }}>
-              House Bill of Lading Number
+              House Bill Of Lading Number
             </label>
             <ZestTextbox 
-              placeholder="Enter Bill of Lading ID"
+              placeholder="Enter Bill Of Lading Number"
               value={billOfLadingNumber}
               onChange={(e) => {
                 setBillOfLadingNumber(e.target.value);
@@ -161,42 +158,16 @@ export function DataSubmissionView() {
 
           <div style={{ marginTop: '1rem' }}>
             <ZestButton 
-              zest={{ semanticType: 'confirm' }}
-              disabled={isProcessing || isFormInvalid}
+              zest={{ semanticType: 'upload' }}
+              disabled={isFormInvalid}
               onClick={handleProcess}
               style={{ width: '100%', height: '4rem', fontSize: '1.25rem', fontWeight: 800, borderRadius: '1rem' }}
             >
-              {isProcessing ? 'Processing...' : 'Submit'}
+              Submit
             </ZestButton>
           </div>
         </motion.div>
       </motion.div>
-
-      {/* Toast Notification System */}
-      <div style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 100, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <AnimatePresence>
-          {toasts.map((toast) => (
-            <motion.div
-              key={toast.id}
-              initial={{ opacity: 0, x: 50, scale: 0.9 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-              style={{
-                padding: '1.25rem 2rem',
-                borderRadius: '1rem',
-                background: toast.type === 'success' ? 'var(--success)' : 'var(--destructive)',
-                color: 'white',
-                fontWeight: 600,
-                boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
-                minWidth: '300px',
-                border: '1px solid rgba(255,255,255,0.1)'
-              }}
-            >
-              {toast.message}
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
     </div>
   );
 }
