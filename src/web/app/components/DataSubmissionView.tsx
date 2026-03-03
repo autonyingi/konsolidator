@@ -1,30 +1,16 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useState } from 'react';
 import ZestTextbox from 'jattac.libs.web.zest-textbox';
 import ZestButton from 'jattac.libs.web.zest-button';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { getApiBaseUrl } from '../utils/ApiConfig';
 import toast from 'react-hot-toast';
-
-interface Toast {
-  id: number;
-  message: string;
-  type: 'success' | 'error';
-}
 
 export function DataSubmissionView() {
   const [manifestNumber, setManifestNumber] = useState('');
   const [billOfLadingNumber, setBillOfLadingNumber] = useState('');
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [toasts, setToasts] = useState<Toast[]>([]);
   const [errors, setErrors] = useState<{ manifest?: string; bl?: string }>({});
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const validate = () => {
     const newErrors: { manifest?: string; bl?: string } = {};
@@ -46,14 +32,6 @@ export function DataSubmissionView() {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
-
-  const addToast = (message: string, type: 'success' | 'error') => {
-    const id = Date.now();
-    setToasts((prev) => [...prev, { id, message, type }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 5000);
   };
 
   const handleProcess = async () => {
@@ -82,9 +60,9 @@ export function DataSubmissionView() {
       toast.success('Record pushed to AKL International successfully!');
       setManifestNumber('');
       setBillOfLadingNumber('');
-    } catch (error: any) {
-      if (!(error instanceof Error) || error.message !== 'Validation failed') {
-        if (error.message && !error.message.includes('Failed to process record') && !error.message.includes('Error:')) {
+    } catch (error: unknown) {
+      if (error instanceof Error && error.message !== 'Validation failed') {
+        if (!error.message.includes('Failed to process record') && !error.message.includes('Error:')) {
            toast.error(`System error: ${error.message}`);
         }
       }
