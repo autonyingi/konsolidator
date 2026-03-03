@@ -1,12 +1,12 @@
 # Implementation Plan: Simplify Web UI
 
-## Phase 1: Backend API Support
+## Phase 1: Backend API Support [checkpoint: 5c63406]
 This phase adds a direct endpoint to the `MigrationController` for processing a single record via `HouseManifestNumber` and `HouseBillOfLadingNumber`.
 
 - [x] Task: TDD - Write failing tests for single record migration endpoint `MigrationController.ProcessSingle` 3213e61
 - [x] Task: Implement `ProcessSingle` endpoint in `MigrationController` 92e5dd5
-- [ ] Task: Verify unit tests pass and code coverage for new endpoint > 80%
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Backend API Support' (Protocol in workflow.md)
+- [x] Task: Verify unit tests pass and code coverage for new endpoint > 80% 953821c
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Backend API Support' (Protocol in workflow.md) 5c63406
 
 ## Phase 2: Simplified UI Development
 This phase focuses on creating the new, beautiful single-screen component using Zest components.
