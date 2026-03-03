@@ -82,38 +82,41 @@ export function DataSubmissionView() {
     }
   };
 
+  const isFormInvalid = !manifestNumber || 
+                        manifestNumber.length < 5 || 
+                        !/^[a-z0-9]+$/i.test(manifestNumber) ||
+                        !billOfLadingNumber ||
+                        !/^[a-z0-9]+$/i.test(billOfLadingNumber);
+
   return (
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.8 }}
       >
-        <h2 style={{ fontSize: '3rem', marginBottom: '0.75rem', fontWeight: 900, letterSpacing: '-0.05em', background: 'linear-gradient(to right, var(--foreground), var(--primary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+        <h2 style={{ fontSize: '2.5rem', marginBottom: '0.5rem', fontWeight: 800 }}>
           Data Submission
         </h2>
-        <p style={{ color: 'var(--muted-foreground)', fontSize: '1.2rem', marginBottom: '3.5rem', fontWeight: 500 }}>
+        <p style={{ color: 'var(--muted-foreground)', fontSize: '1.1rem', marginBottom: '3rem' }}>
           Execute a high-fidelity record transformation for individual data points.
         </p>
 
         <motion.div 
-          whileHover={{ y: -5, boxShadow: '0 25px 50px -12px rgb(0 0 0 / 0.15), 0 0 15px var(--primary)' }}
-          transition={{ duration: 0.3 }}
+          whileHover={{ y: -5 }}
           style={{ 
             display: 'flex', 
             flexDirection: 'column', 
             gap: '2.5rem', 
             background: 'var(--card)', 
-            padding: '4rem', 
-            borderRadius: '2rem', 
+            padding: '3.5rem', 
+            borderRadius: '1.5rem', 
             border: '1px solid var(--border)',
             boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
             position: 'relative',
-            overflow: 'hidden',
-            backdropFilter: 'blur(8px)'
+            overflow: 'hidden'
           }}
         >
-          {/* Subtle decorative element */}
           <div className="dopamine-gradient" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px' }}></div>
 
           <div>
@@ -121,7 +124,7 @@ export function DataSubmissionView() {
               House Manifest Number
             </label>
             <ZestTextbox 
-              placeholder="Enter manifest ID (e.g., 2025MSAHI...)"
+              placeholder="Enter manifest ID"
               value={manifestNumber}
               onChange={(e) => {
                 setManifestNumber(e.target.value);
@@ -130,13 +133,9 @@ export function DataSubmissionView() {
               maxLength={50}
             />
             {errors.manifest && (
-              <motion.span 
-                initial={{ opacity: 0 }} 
-                animate={{ opacity: 1 }} 
-                style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}
-              >
+              <span style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}>
                 {errors.manifest}
-              </motion.span>
+              </span>
             )}
           </div>
 
@@ -154,27 +153,23 @@ export function DataSubmissionView() {
               maxLength={50}
             />
             {errors.bl && (
-              <motion.span 
-                initial={{ opacity: 0 }} 
-                animate={{ opacity: 1 }} 
-                style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}
-              >
+              <span style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}>
                 {errors.bl}
-              </motion.span>
+              </span>
             )}
           </div>
 
           <div style={{ marginTop: '1rem' }}>
             <ZestButton 
               zest={{ semanticType: 'confirm' }}
-              disabled={isProcessing}
+              disabled={isProcessing || isFormInvalid}
               onClick={handleProcess}
               style={{ width: '100%', height: '4rem', fontSize: '1.25rem', fontWeight: 800, borderRadius: '1rem' }}
             >
-              {isProcessing ? 'Processing...' : 'Process Record'}
+              {isProcessing ? 'Processing...' : 'Submit'}
             </ZestButton>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Toast Notification System */}
