@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [x] **Track: Simplify Web UI: Add single screen with two inputs for manifest and bill of lading numbers, call API directly, and simplify navigation.**
-*Link: [./tracks/simplify_web_ui_20260303/](./tracks/simplify_web_ui_20260303/)*
+- [ ] **Track: Installer Generation and Build Automation: Create a portable installer with SSG integration and prerequisite checks.**
+*Link: [./tracks/installer_generation_20260303/](./tracks/installer_generation_20260303/)*
