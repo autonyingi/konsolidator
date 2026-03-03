@@ -4,7 +4,7 @@
 This phase adds a direct endpoint to the `MigrationController` for processing a single record via `HouseManifestNumber` and `HouseBillOfLadingNumber`.
 
 - [x] Task: TDD - Write failing tests for single record migration endpoint `MigrationController.ProcessSingle` 3213e61
-- [ ] Task: Implement `ProcessSingle` endpoint in `MigrationController`
+- [x] Task: Implement `ProcessSingle` endpoint in `MigrationController` 92e5dd5
 - [ ] Task: Verify unit tests pass and code coverage for new endpoint > 80%
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Backend API Support' (Protocol in workflow.md)
 
