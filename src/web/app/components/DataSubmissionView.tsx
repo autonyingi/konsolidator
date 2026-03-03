@@ -6,6 +6,7 @@ import ZestTextbox from 'jattac.libs.web.zest-textbox';
 import ZestButton from 'jattac.libs.web.zest-button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getApiBaseUrl } from '../utils/ApiConfig';
+import toast from 'react-hot-toast';
 
 interface Toast {
   id: number;
@@ -57,26 +58,38 @@ export function DataSubmissionView() {
 
   const handleProcess = async () => {
     if (!validate()) {
+      toast.error('Validation failed. Please check your inputs.');
       throw new Error('Validation failed');
     }
 
-    const response = await fetch(`${getApiBaseUrl()}/migration/process-single`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        houseManifestNumber: manifestNumber,
-        houseBillOfLadingNumber: billOfLadingNumber
-      })
-    });
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/migration/process-single`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          houseManifestNumber: manifestNumber,
+          houseBillOfLadingNumber: billOfLadingNumber
+        })
+      });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      const errorMessage = errorData.Errors ? errorData.Errors.join(', ') : (errorData.Message || 'Failed to process record');
-      throw new Error(errorMessage);
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.Errors ? errorData.Errors.join(', ') : (errorData.Message || 'Failed to process record');
+        toast.error(`Error: ${errorMessage}`, { duration: 6000 });
+        throw new Error(errorMessage);
+      }
+
+      toast.success('Record pushed to AKL International successfully!');
+      setManifestNumber('');
+      setBillOfLadingNumber('');
+    } catch (error: any) {
+      if (!(error instanceof Error) || error.message !== 'Validation failed') {
+        if (error.message && !error.message.includes('Failed to process record') && !error.message.includes('Error:')) {
+           toast.error(`System error: ${error.message}`);
+        }
+      }
+      throw error;
     }
-
-    setManifestNumber('');
-    setBillOfLadingNumber('');
   };
 
   const isFormInvalid = !manifestNumber || 
@@ -128,6 +141,7 @@ export function DataSubmissionView() {
                 if (errors.manifest) setErrors(prev => ({ ...prev, manifest: undefined }));
               }}
               maxLength={50}
+              zest={{ stretch: true }}
             />
             {errors.manifest && (
               <span style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}>
@@ -148,6 +162,7 @@ export function DataSubmissionView() {
                 if (errors.bl) setErrors(prev => ({ ...prev, bl: undefined }));
               }}
               maxLength={50}
+              zest={{ stretch: true }}
             />
             {errors.bl && (
               <span style={{ color: 'var(--destructive)', fontSize: '0.85rem', marginTop: '0.5rem', display: 'block', fontWeight: 600 }}>
