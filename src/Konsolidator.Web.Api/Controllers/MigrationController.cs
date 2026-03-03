@@ -80,9 +80,36 @@ public class MigrationController : ControllerBase {
 
     return Ok(new { Message = $"Migration started for {files.Count} files.", FileCount = files.Count });
   }
+
+  [HttpPost("process-single")]
+  public async Task<IActionResult> ProcessSingle([FromBody] SingleRecordRequest request) {
+    var transformed = new TransformedRecord {
+      HouseManifestNumber = request.HouseManifestNumber,
+      HouseBillOfLadingNumber = request.HouseBillOfLadingNumber,
+      UnusedValue = "MANUAL"
+    };
+
+    if (!_validator.Validate(transformed, out var errors)) {
+      return BadRequest(new { Message = "Validation failed", Errors = errors });
+    }
+
+    var delayMs = _configuration.GetValue<int>("Batch:ApiCallDelayMs");
+    var success = await _apiService.UploadAsync(new[] { transformed }, delayMs, CancellationToken.None);
+
+    if (success) {
+      return Ok(new { Message = "Record processed successfully" });
+    }
+
+    return StatusCode(500, "Failed to upload record to API");
+  }
 }
 
 public class MigrationRequest {
   public string DirectoryPath { get; set; } = string.Empty;
   public string? Pattern { get; set; }
+}
+
+public class SingleRecordRequest {
+  public string HouseManifestNumber { get; set; } = string.Empty;
+  public string HouseBillOfLadingNumber { get; set; } = string.Empty;
 }

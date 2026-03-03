@@ -20,6 +20,7 @@ public class MigrationControllerTests {
   private readonly MigrationController _controller;
 
   public MigrationControllerTests() {
+    _configurationMock.Setup(c => c.GetSection(It.IsAny<string>())).Returns(new Mock<IConfigurationSection>().Object);
     _controller = new MigrationController(
         _batchFileServiceMock.Object,
         _parserMock.Object,
@@ -70,9 +71,4 @@ public class MigrationControllerTests {
     // Assert
     result.Should().BeOfType<BadRequestObjectResult>();
   }
-}
-
-public class SingleRecordRequest {
-  public string HouseManifestNumber { get; set; } = string.Empty;
-  public string HouseBillOfLadingNumber { get; set; } = string.Empty;
 }
