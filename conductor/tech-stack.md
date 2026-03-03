@@ -19,4 +19,5 @@
 ## Development & Deployment
 - **Testing:** xUnit / Moq (for comprehensive unit and integration tests).
 - **Packaging:** .NET Single File Executable (for easy CLI distribution).
+- **Distribution:** Inno Setup (for professional Windows installation).
 - **Linting/Formatting:** EditorConfig / dotnet-format.

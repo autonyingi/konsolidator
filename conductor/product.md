@@ -23,6 +23,7 @@ A versatile data migration tool designed to bridge the gap between file-based da
 - **Validation Suite:** Built-in checks for data types, formats, and duplicates.
 - **Batch Processing:** Ability to process multiple files in a single run with automatic archiving.
 - **Staged Rollout:** Initial implementation as a CLI tool, followed by a Web Dashboard integration using the Zest UI library.
+- **Build & Distribution:** Unified build pipeline and professional Windows installer for easy deployment.
 
 ## Scope & Constraints
 - **Primary Focus:** Small to Medium datasets (up to a few GBs) optimized for local processing.
