@@ -47,7 +47,9 @@ public class Program {
       services.AddSingleton<IApiService>(new ApiService(apiEnv, devUrl, prodUrl));
       
       var dbPath = PathService.GetDatabasePath();
-      services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
+      var dataService = new DataService($"Data Source={dbPath}");
+      dataService.InitializeDatabase();
+      services.AddSingleton<IDataService>(dataService);
 
       var registrar = new TypeRegistrar(services);
       var app = new CommandApp(registrar);

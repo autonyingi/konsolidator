@@ -25,7 +25,9 @@ builder.Services.AddSingleton<IValidationService, ValidationService>();
 
 // Configure Data and API Services
 var dbPath = PathService.GetDatabasePath();
-builder.Services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
+var dataService = new DataService($"Data Source={dbPath}");
+dataService.InitializeDatabase();
+builder.Services.AddSingleton<IDataService>(dataService);
 
 #if DEBUG
 var defaultEnv = "Development";
