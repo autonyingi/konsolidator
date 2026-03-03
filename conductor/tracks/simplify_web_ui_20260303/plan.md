@@ -13,8 +13,8 @@ This phase focuses on creating the new, beautiful single-screen component using 
 
 - [x] Task: Create `DataSubmissionView.tsx` with high-fidelity Zest inputs and "Process" button 3a0ee76
 - [x] Task: Implement input validation (length and alphanumeric) for `DataSubmissionView` ffc0c57
-- [ ] Task: Integrate "Animated Toasts" for success/error feedback in `DataSubmissionView`
-- [ ] Task: Apply "dopamine corporate" aesthetic using CSS gradients and smooth transitions
+- [x] Task: Integrate "Animated Toasts" for success/error feedback in `DataSubmissionView` 3a0ee76
+- [x] Task: Apply "dopamine corporate" aesthetic using CSS gradients and smooth transitions 751312f
 - [ ] Task: TDD - Write unit tests for `DataSubmissionView` (input validation and button clicks)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Simplified UI Development' (Protocol in workflow.md)
 
