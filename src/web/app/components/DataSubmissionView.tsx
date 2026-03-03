@@ -87,27 +87,32 @@ export function DataSubmissionView() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <h2 style={{ fontSize: '2.5rem', marginBottom: '0.5rem', fontWeight: 800, letterSpacing: '-0.025em' }}>
+        <h2 style={{ fontSize: '3rem', marginBottom: '0.75rem', fontWeight: 900, letterSpacing: '-0.05em', background: 'linear-gradient(to right, var(--foreground), var(--primary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           Data Submission
         </h2>
-        <p style={{ color: 'var(--muted-foreground)', fontSize: '1.1rem', marginBottom: '3rem' }}>
+        <p style={{ color: 'var(--muted-foreground)', fontSize: '1.2rem', marginBottom: '3.5rem', fontWeight: 500 }}>
           Execute a high-fidelity record transformation for individual data points.
         </p>
 
-        <div style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '2.5rem', 
-          background: 'var(--card)', 
-          padding: '3.5rem', 
-          borderRadius: '1.5rem', 
-          border: '1px solid var(--border)',
-          boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
+        <motion.div 
+          whileHover={{ y: -5, boxShadow: '0 25px 50px -12px rgb(0 0 0 / 0.15), 0 0 15px var(--primary)' }}
+          transition={{ duration: 0.3 }}
+          style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            gap: '2.5rem', 
+            background: 'var(--card)', 
+            padding: '4rem', 
+            borderRadius: '2rem', 
+            border: '1px solid var(--border)',
+            boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+            position: 'relative',
+            overflow: 'hidden',
+            backdropFilter: 'blur(8px)'
+          }}
+        >
           {/* Subtle decorative element */}
           <div className="dopamine-gradient" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px' }}></div>
 
