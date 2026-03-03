@@ -1,0 +1,28 @@
+# Implementation Plan: Simplify Web UI
+
+## Phase 1: Backend API Support
+This phase adds a direct endpoint to the `MigrationController` for processing a single record via `HouseManifestNumber` and `HouseBillOfLadingNumber`.
+
+- [ ] Task: TDD - Write failing tests for single record migration endpoint `MigrationController.ProcessSingle`
+- [ ] Task: Implement `ProcessSingle` endpoint in `MigrationController`
+- [ ] Task: Verify unit tests pass and code coverage for new endpoint > 80%
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Backend API Support' (Protocol in workflow.md)
+
+## Phase 2: Simplified UI Development
+This phase focuses on creating the new, beautiful single-screen component using Zest components.
+
+- [ ] Task: Create `DataSubmissionView.tsx` with high-fidelity Zest inputs and "Process" button
+- [ ] Task: Implement input validation (length and alphanumeric) for `DataSubmissionView`
+- [ ] Task: Integrate "Animated Toasts" for success/error feedback in `DataSubmissionView`
+- [ ] Task: Apply "dopamine corporate" aesthetic using CSS gradients and smooth transitions
+- [ ] Task: TDD - Write unit tests for `DataSubmissionView` (input validation and button clicks)
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Simplified UI Development' (Protocol in workflow.md)
+
+## Phase 3: Integration and Simplification
+This phase integrates the new view as the default landing page and simplifies the navigation.
+
+- [ ] Task: Update `DashboardShell.tsx` to simplify the sidekick menu to "Data Submission" only
+- [ ] Task: Update `page.tsx` to set `DataSubmissionView` as the default landing page
+- [ ] Task: Hide existing views (`MigrationView`, `HistoryView`) from navigation while keeping them in code
+- [ ] Task: Verify end-to-end flow from UI to Backend for a single record
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Integration and Simplification' (Protocol in workflow.md)
