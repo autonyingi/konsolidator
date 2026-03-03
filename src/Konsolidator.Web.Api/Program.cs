@@ -24,7 +24,7 @@ builder.Services.AddSingleton<ITransformationService, TransformationService>();
 builder.Services.AddSingleton<IValidationService, ValidationService>();
 
 // Configure Data and API Services
-var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
+var dbPath = PathService.GetDatabasePath();
 builder.Services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
 
 #if DEBUG
@@ -32,7 +32,7 @@ var defaultEnv = "Development";
 #else
 var defaultEnv = "Production";
 #endif
-var apiEnv = builder.Configuration["Api:Environment"] ?? defaultEnv;
+var apiEnv = defaultEnv;
 var devUrl = builder.Configuration["Api:DevUrl"] ?? "http://localhost:9200/upsert";
 var prodUrl = builder.Configuration["Api:ProdUrl"] ?? "";
 builder.Services.AddSingleton<IApiService>(new ApiService(apiEnv, devUrl, prodUrl));

@@ -11,6 +11,7 @@ namespace Konsolidator.Cli;
 
 public class Program {
   public static int Main(string[] args) {
+    // args = ["migrate-batch",@"E:\New folder (2)\src\Konsolidator.Cli\poc/target/"];
     var configuration = new ConfigurationBuilder()
         .SetBasePath(AppContext.BaseDirectory)
         .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
@@ -45,7 +46,7 @@ public class Program {
       
       services.AddSingleton<IApiService>(new ApiService(apiEnv, devUrl, prodUrl));
       
-      var dbPath = Path.Combine(AppContext.BaseDirectory, "konsolidator.db");
+      var dbPath = PathService.GetDatabasePath();
       services.AddSingleton<IDataService>(new DataService($"Data Source={dbPath}"));
 
       var registrar = new TypeRegistrar(services);
