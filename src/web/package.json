@@ -16,7 +16,7 @@
     "jattac.libs.web.zest-responsive-layout": "^2.2.0",
     "jattac.libs.web.zest-sidekick-menu": "^1.2.0",
     "jattac.libs.web.zest-textbox": "^0.5.3",
-    "next": "^14.2.24",
+    "next": "^15.5.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hot-toast": "^2.6.0",
